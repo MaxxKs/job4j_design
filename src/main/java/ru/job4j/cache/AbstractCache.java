@@ -13,8 +13,7 @@ public abstract class AbstractCache<K, V> {
     }
 
     public final V get(K key) {
-        SoftReference<V> ref = cache.get(key);
-        V value = ref != null ? ref.get() : null;
+        V value = cache.computeIfAbsent(key, k -> new SoftReference<>(null)).get();
         if (value == null) {
             value = load(key);
             put(key, value);
